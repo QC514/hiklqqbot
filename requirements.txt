@@ -9,3 +9,4 @@ websockets==11.0.3
 schedule==1.2.0
 colorama==0.4.6
 colorlog==6.7.0
+aiofiles==23.2.1  # 管理后台静态文件托管 (StaticFiles) 运行时依赖

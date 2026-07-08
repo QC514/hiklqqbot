@@ -42,6 +42,7 @@ from websocket_client import ws_client
 from webhook_server import webhook_server
 from plugins.plugin_manager import plugin_manager
 from stats_manager import stats_manager
+from admin_server import start_admin_server
 
 def check_env():
     """检查环境变量是否已配置"""
@@ -137,11 +138,19 @@ async def main_async():
     logger.info(f"通信模式: {COMM_MODE}")
     logger.info(f"Bot AppID: {BOT_APPID}")
 
-    # 根据配置选择客户端类型
+    # 并发启动管理后台与通信客户端。
+    # 任一任务异常退出都会让 asyncio.gather 抛出，从而整体退出（避免后台挂了还不知道）。
+    tasks = [asyncio.create_task(start_admin_server())]
     if COMM_MODE.lower() == "webhook":
-        await start_webhook_server()
+        tasks.append(asyncio.create_task(start_webhook_server()))
     else:
-        await start_websocket_client()
+        tasks.append(asyncio.create_task(start_websocket_client()))
+
+    try:
+        await asyncio.gather(*tasks)
+    except Exception as e:
+        logger.error(f"主任务异常退出: {e}", exc_info=True)
+        raise
 
 def main():
     """程序入口"""

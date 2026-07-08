@@ -48,3 +48,10 @@ blacklist.json
 maintenance.json
 menu_config.json
 menu_intro.json
+
+# 管理后台前端依赖（源码入库，但 node_modules 不入库）
+admin/frontend/node_modules/
+# 注意：admin/dist/ 构建产物入库，部署端无需 node 即可直接访问后台
+# 上面的通配 dist/ 会忽略 admin/dist，这里显式取消
+!admin/dist/
+!admin/dist/**

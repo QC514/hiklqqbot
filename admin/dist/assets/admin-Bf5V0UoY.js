@@ -1,0 +1,1 @@
+import{c as e}from"./index-CQ6zea6F.js";function a(){return e.get("/admins")}function i(n){return e.post("/admins",{user_id:n})}function r(n){return e.delete("/admins",{data:{user_id:n}})}function s(){return e.get("/maintenance")}function d(n){return e.post("/maintenance",{enabled:n})}export{a,i as b,s as g,r,d as s};

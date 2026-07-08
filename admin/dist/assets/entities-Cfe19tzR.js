@@ -1,0 +1,1 @@
+import{c as e}from"./index-CQ6zea6F.js";function s(t){return e.get("/groups",{params:t})}function u(t){return e.get(`/groups/${t}`)}function n(t){return e.get("/users",{params:t})}function g(t){return e.get(`/users/${t}`)}export{u as a,n as b,g as c,s as g};

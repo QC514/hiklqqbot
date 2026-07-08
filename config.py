@@ -55,3 +55,14 @@ LOG_ROTATION_INTERVAL = int(os.getenv("LOG_ROTATION_INTERVAL", "1"))
 LOG_ROTATION_MAX_BYTES = int(os.getenv("LOG_ROTATION_MAX_BYTES", "20971520"))  # 20MB
 LOG_ROTATION_BACKUP_COUNT = int(os.getenv("LOG_ROTATION_BACKUP_COUNT", "8"))
 LOG_ROTATION_COMPRESS = os.getenv("LOG_ROTATION_COMPRESS", "true").lower() == "true"
+
+# Web 管理后台配置
+# 管理后台是一个独立的 FastAPI 服务，与 WebSocket/Webhook 并发运行在同一个事件循环里。
+ADMIN_ENABLED = os.getenv("ADMIN_ENABLED", "true").lower() == "true"
+ADMIN_HOST = os.getenv("ADMIN_HOST", "0.0.0.0")
+ADMIN_PORT = int(os.getenv("ADMIN_PORT", "8081"))  # 避开 8080 (webhook/server 默认端口)
+ADMIN_USERNAME = os.getenv("ADMIN_USERNAME", "admin")
+ADMIN_PASSWORD = os.getenv("ADMIN_PASSWORD", "")  # 留空时拒绝所有 API 调用，防止裸奔上线
+ADMIN_TOKEN_SECRET = os.getenv("ADMIN_TOKEN_SECRET", "")  # 留空时用 BOT_APPSECRET 派生
+ADMIN_TOKEN_TTL = int(os.getenv("ADMIN_TOKEN_TTL", "43200"))  # 默认 12 小时
+ADMIN_DIST_DIR = os.getenv("ADMIN_DIST_DIR", "admin/dist")  # 前端静态文件目录

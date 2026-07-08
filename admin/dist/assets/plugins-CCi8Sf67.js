@@ -1,0 +1,1 @@
+import{c as n}from"./index-CQ6zea6F.js";function r(s=!1){return n.get("/plugins",{params:{show_hidden:s}})}function t(){return n.post("/plugins/reload")}function a(s){return n.post("/messaging/send",s)}export{r as g,t as r,a as s};
